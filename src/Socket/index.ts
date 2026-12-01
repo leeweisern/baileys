@@ -1,6 +1,6 @@
 import { DEFAULT_CONNECTION_CONFIG } from '../Defaults'
 import type { UserFacingSocketConfig } from '../Types'
-import { makeCommunitiesSocket } from './communities'
+import { makeMessagesRecvSocket } from './messages-recv'
 
 // export the last socket layer
 const makeWASocket = (config: UserFacingSocketConfig) => {
@@ -9,7 +9,7 @@ const makeWASocket = (config: UserFacingSocketConfig) => {
 		...config
 	}
 
-	return makeCommunitiesSocket(newConfig)
+	return { ...makeMessagesRecvSocket(newConfig), logger: newConfig.logger }
 }
 
 export default makeWASocket
