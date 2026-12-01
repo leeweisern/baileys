@@ -1039,7 +1039,8 @@ type DownloadMediaMessageContext = {
 	logger: ILogger
 }
 
-const REUPLOAD_REQUIRED_STATUS = [410, 404]
+/** What WhatsApp's media CDN answers for media it no longer serves at that URL: 403 once the URL's expiry (`oe`) has passed. */
+const REUPLOAD_REQUIRED_STATUS = [403, 404, 410]
 
 /**
  * Downloads the given message. Throws an error if it's not a media message
