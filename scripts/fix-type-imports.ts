@@ -13,7 +13,7 @@ const files = (dir: string): string[] =>
 		return statSync(path).isDirectory() ? files(path) : path.endsWith('.d.ts') ? [path] : []
 	})
 
-const specifier = /((?:from|import)\s*\(?\s*['"])(\.{1,2}\/[^'"]+)(['"])/g
+const specifier = /((?:from|import)\s*\(?\s*['"])(\.{1,2}(?:\/[^'"]*)?)(['"])/g
 
 for (const file of files(root)) {
 	const source = readFileSync(file, 'utf8')
