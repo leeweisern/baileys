@@ -1,6 +1,6 @@
-import type { UserFacingSocketConfig } from '../Types';
+import type { UserFacingSocketConfig } from '../Types/index.js';
 declare const makeWASocket: (config: UserFacingSocketConfig) => {
-    logger: import("../Utils/logger").ILogger;
+    logger: import("../Utils/logger.js").ILogger;
     sendMessageAck: (node: import("..").BinaryNode, errorCode?: number) => Promise<void>;
     sendRetryRequest: (node: import("..").BinaryNode, forceIncludeKeys?: boolean) => Promise<void>;
     rejectCall: (callId: string, callFrom: string) => Promise<void>;
@@ -118,7 +118,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     addOrEditContact: (jid: string, contact: import("..").proto.SyncActionValue.IContactAction) => Promise<void>;
     removeContact: (jid: string) => Promise<void>;
     placeholderResendCache: import("..").CacheStore;
-    addLabel: (jid: string, labels: import("../Types/Label").LabelActionBody) => Promise<void>;
+    addLabel: (jid: string, labels: import("../Types/Label.js").LabelActionBody) => Promise<void>;
     addChatLabel: (jid: string, labelId: string) => Promise<void>;
     removeChatLabel: (jid: string, labelId: string) => Promise<void>;
     addMessageLabel: (jid: string, messageId: string, labelId: string) => Promise<void>;
@@ -127,10 +127,10 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
         id: string;
         fromMe?: boolean;
     }[], star: boolean) => Promise<void>;
-    addOrEditQuickReply: (quickReply: import("../Types/Bussines").QuickReplyAction) => Promise<void>;
+    addOrEditQuickReply: (quickReply: import("../Types/Bussines.js").QuickReplyAction) => Promise<void>;
     removeQuickReply: (timestamp: string) => Promise<void>;
     type: "md";
-    ws: import("./Client").WebSocketClient;
+    ws: import("./Client/index.js").WebSocketClient;
     ev: import("..").BaileysEventEmitter & {
         process(handler: (events: Partial<import("..").BaileysEventMap>) => void | Promise<void>): () => void;
         buffer(): void;

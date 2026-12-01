@@ -24,7 +24,7 @@
   "scripts": {
     "build:all": "npm run build && npm run build:docs",
     "build:docs": "typedoc",
-    "build": "rm -rf types && tsc -P tsconfig.build.json --emitDeclarationOnly --declarationMap false --sourceMap false --outDir types",
+    "build": "rm -rf types && tsc -P tsconfig.build.json --emitDeclarationOnly --declarationMap false --sourceMap false --outDir types && bun scripts/fix-type-imports.ts",
     "changelog:last": "conventional-changelog -p angular -r 2",
     "changelog:preview": "conventional-changelog -p angular -u",
     "changelog:update": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
